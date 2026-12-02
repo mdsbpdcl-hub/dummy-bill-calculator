@@ -4,93 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>बिजली बिल कैलकुलेटर (अनुमान) · NBPDCL / SBPDCL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f9fb;color:#1f2933;font:15px/1.55 Inter,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif}
-header{background:#fff;border-bottom:1px solid #e5e7eb;padding:12px 20px;display:flex;align-items:center;gap:12px}
-.logo{width:34px;height:34px;border-radius:9px;background:#a8d5b5;display:grid;place-items:center}
-header h1{font-size:17px;margin:0;font-weight:700;color:#173a25}
-header .note{margin-left:auto;font-size:13px;color:#6b7280;display:flex;align-items:center;gap:6px}
-header .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
-main{max-width:860px;margin:0 auto;padding:22px 18px 110px}
-.stepper{display:flex;align-items:center;margin:4px 0 22px}
-.st{display:flex;align-items:center;gap:8px;font-size:13px;color:#6b7280;white-space:nowrap}
-.st i{width:26px;height:26px;border-radius:50%;border:2px solid #d1d5db;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;background:#fff}
-.st.on i{border-color:#6aa882;color:#173a25}
-.st.done i{background:#a8d5b5;border-color:#a8d5b5;color:#173a25}
-.st.on span,.st.done span{color:#173a25;font-weight:600}
-.line{flex:1;height:2px;background:#e5e7eb;margin:0 8px;min-width:14px}
-.line.done{background:#a8d5b5}
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:14px;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
-h2{font-size:20px;margin:0 0 2px;color:#111827}
-.sub{color:#6b7280;margin:0 0 16px;font-size:14px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
-.opt{border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
-.opt b{display:block;font-size:15px}
-.opt small{color:#6b7280}
-.opt.sel{border-color:#6aa882;background:#f2f8f4;box-shadow:inset 0 0 0 1px #6aa882}
-.field{margin-bottom:14px}
-.field label{display:block;font-weight:600;margin-bottom:4px}
-.field small{display:block;color:#6b7280;margin-top:3px}
-.field input{width:100%;max-width:260px;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font:inherit;background:#fff}
-.field input:focus{outline:2px solid #a8d5b5;border-color:#6aa882}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.row3 input{max-width:none}
-.tod{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.tip{background:#f2f8f4;border-left:4px solid #6aa882;border-radius:8px;padding:10px 12px;font-size:14px;color:#173a25;margin:10px 0}
+body{margin:0;background:#f8f9fb;color:#1f2933;font:15px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif}
+header.top{background:#fff;border-bottom:1px solid #e5e7eb;padding:12px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{width:34px;height:34px;border-radius:9px;background:#a8d5b5;display:grid;place-items:center;flex:none}
+header.top h1{font-size:18px;margin:0;font-weight:700;color:#173a25}
+header.top .note{margin-left:auto;font-size:13px;color:#6b7280;display:flex;align-items:center;gap:6px}
+header.top .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 40px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 2px;color:#111827}
+.sub{color:#6b7280;margin:0 0 14px;font-size:14px}
+.grp{font-size:13px;font-weight:700;color:#2f6f47;margin:14px 0 8px;letter-spacing:.2px}
+.grp:first-of-type{margin-top:0}
+.seg{display:inline-flex;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;margin:0 10px 10px 0}
+.seg button{font:inherit;border:0;background:#fff;padding:8px 14px;cursor:pointer;color:#374151;border-right:1px solid #e5e7eb}
+.seg button:last-child{border-right:0}
+.seg button.sel{background:#a8d5b5;color:#173a25;font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:3px}
+.field small{display:block;color:#6b7280;font-size:12.5px;margin-top:2px;line-height:1.35}
+.field input,.field select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:10px;font:inherit;background:#fff}
+.field input:focus,.field select:focus{outline:2px solid #a8d5b5;border-color:#6aa882}
+.field input.bad{border-color:#dc2626;background:#fef2f2}
+.tod{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.err{color:#dc2626;font-size:14px;margin-top:8px;min-height:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 10px}
+.tile{border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+.tile span{font-size:13px;color:#6b7280;display:block}
+.tile b{font-size:22px;color:#2f6f47;display:block;margin-top:2px;line-height:1.2}
+.tile.main{background:#f2f8f4;border-color:#a8d5b5}.tile.main b{color:#173a25;font-size:26px}
+.tip{background:#f2f8f4;border-left:4px solid #6aa882;border-radius:8px;padding:9px 12px;font-size:14px;color:#173a25;margin:8px 0 0}
 .tip.amber{background:#fff7ed;border-color:#b45309;color:#7c2d12}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 14px}
-.tile{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff}
-.tile span{font-size:12.5px;color:#6b7280;display:block}
-.tile b{font-size:21px;color:#2f6f47;display:block;margin-top:2px}
-.tile.main{background:#f2f8f4;border-color:#a8d5b5}
-.tile.main b{color:#173a25;font-size:24px}
-details{border:1px solid #e5e7eb;border-radius:12px;background:#fff;margin-bottom:12px}
+.billbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.billbar h2{margin:0}
+.billbar .sp{flex:1}
+button.b{font:inherit;border-radius:10px;padding:9px 18px;cursor:pointer;border:1px solid #a8d5b5;background:#a8d5b5;color:#173a25;font-weight:700}
+.muted{color:#6b7280;font-size:13px}
+details{border:1px solid #e5e7eb;border-radius:12px;background:#fff;margin-top:14px}
 summary{cursor:pointer;padding:12px 16px;font-weight:600}
 details .in{padding:0 16px 14px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{padding:7px 4px;border-bottom:1px solid #f0f1f3;vertical-align:top}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.tot td{font-weight:700;border-top:1px solid #d1d5db}
-tr.gov td{color:#2f6f47}
-.muted{color:#6b7280;font-size:13px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:12px 18px}
-.bar .wrap{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;gap:10px}
-button.b{font:inherit;border-radius:10px;padding:10px 22px;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#1f2933}
-button.b.go{background:#a8d5b5;border-color:#a8d5b5;color:#173a25;font-weight:700}
-button.b:disabled{opacity:.45;cursor:default}
-.err{color:#dc2626;font-size:13px;min-height:18px}
-@media (max-width:640px){
- .st span{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:1fr}
- header .note{display:none}main{padding:16px 12px 100px}
+
+/* ===== Sample bill (proposed layout) ===== */
+.billwrap{overflow:hidden;padding-bottom:6px}
+#bill{width:794px;min-height:1123px;margin:0 auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.09);padding:34px 36px 26px;display:flex;flex-direction:column;color:#1f2933;font-size:13.5px;line-height:1.45}
+#bill .bh{display:flex;gap:14px;align-items:center;border-bottom:3px solid #c2410c;padding-bottom:14px}
+#bill .bl{width:52px;height:52px;border-radius:12px;background:#c2410c;display:grid;place-items:center;flex:none}
+#bill .bt b{display:block;font-size:20px;color:#7c2d12;font-weight:700;line-height:1.2}
+#bill .bt span{font-size:14px;font-weight:600}
+#bill .bm{margin-left:auto;text-align:right;font-size:12.5px;line-height:1.6}
+#bill .tag{display:inline-block;background:#fdecc8;color:#9a3412;font-weight:700;border-radius:6px;padding:1px 9px;margin-bottom:3px}
+#bill .cons{background:#f3f4f6;border-radius:10px;padding:10px 14px;margin:14px 0 12px;display:grid;grid-template-columns:1.25fr 1fr 1.1fr 1.35fr;gap:2px 14px}
+#bill .cons i{display:block;font-style:normal;color:#6b7280;font-size:12px}
+#bill .cons b{display:block;font-weight:600;margin-bottom:5px}
+#bill .box{border:1.5px solid;border-radius:12px;padding:10px 14px}
+#bill .box h3{margin:0 0 7px;font-size:15.5px;font-weight:700}
+#bill .hero{border:2.5px solid #6d28d9;background:#faf8ff;border-radius:14px;padding:12px 16px 10px;margin-bottom:12px}
+#bill .hero h3{color:#5b21b6;margin:0 0 9px;font-size:16px}
+#bill .bal{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1.25fr;align-items:center;gap:4px}
+#bill .bal .k{border:1px solid #ddd6fe;background:#fff;border-radius:10px;text-align:center;padding:7px 4px}
+#bill .bal .k i{display:block;font-style:normal;font-size:12px;color:#6b7280}
+#bill .bal .k b{font-size:21px}
+#bill .bal .k.fin{background:#6d28d9;border-color:#6d28d9;color:#fff}
+#bill .bal .k.fin i{color:#ede9fe}
+#bill .bal .op{text-align:center;font-weight:700;font-size:18px}
+#bill .pays{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+#bill .pays .k{border:1px solid #ddd6fe;background:#fff;border-radius:10px;text-align:center;padding:8px 6px}
+#bill .pays .k i{display:block;font-style:normal;font-size:12px;color:#6b7280}
+#bill .pays .k b{display:block;font-size:24px;line-height:1.25}
+#bill .pays .k small{font-size:11.5px;color:#6b7280}
+#bill .pays .k.fin{background:#6d28d9;border-color:#6d28d9;color:#fff}
+#bill .pays .k.fin i,#bill .pays .k.fin small{color:#ede9fe}
+#bill .pays .k.late{border-color:#fca5a5}#bill .pays .k.late b{color:#b91c1c}
+#bill .hero p{margin:7px 0 0;font-size:12.5px;color:#4c1d95}
+#bill .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#bill .use{border-color:#99d5c9;background:#f0f9f6}#bill .use h3{color:#0f766e}
+#bill .how{border-color:#f5c98a;background:#fffbf3}#bill .how h3{color:#b45309}
+#bill .dly{border-color:#bfd2f3;background:#f6f9fe;margin-bottom:12px}#bill .dly h3{color:#1d4ed8}
+#bill .arr{border-color:#f3b4b4;background:#fff7f7}#bill .arr h3{color:#b91c1c}
+#bill .sug{border-color:#f5c98a;background:#fffbf3}#bill .sug h3{color:#b45309}
+#bill .uh{display:flex;justify-content:space-between;align-items:baseline}
+#bill .uh b{font-size:28px;color:#0f766e}
+#bill .todbar{display:flex;height:22px;border-radius:6px;overflow:hidden;color:#fff;font-size:12px;font-weight:700;margin:4px 0 4px}
+#bill .todbar div{display:grid;place-items:center;min-width:26px}
+#bill .todl{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;line-height:1.3}
+#bill .rd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+#bill .rd div{background:#fff;border-radius:8px;padding:6px 9px}
+#bill .rd i{display:block;font-style:normal;font-size:12px;color:#6b7280}
+#bill .rd b{font-size:15px}
+#bill .ln{display:flex;justify-content:space-between;gap:8px;padding:2.5px 0}
+#bill .ln span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+#bill .ln.t{border-top:1px solid #f0c98a;margin-top:3px;padding-top:5px;font-weight:700}
+#bill .ln.g{color:#15803d}
+#bill .ln.f{border-top:2px solid #c2410c;margin-top:4px;padding-top:5px;font-weight:700;font-size:16px}
+#bill .ln.f span:last-child{color:#c2410c}
+#bill .gv{background:#e8f5ec;color:#14532d;border-radius:8px;padding:6px 10px;margin-top:8px;font-weight:600;font-size:13px}
+#bill .dk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+#bill .dk div{background:#fff;border-radius:9px;text-align:center;padding:6px}
+#bill .dk div.r{border:1.5px solid #f3b4b4}
+#bill .dk i{display:block;font-style:normal;font-size:12px;color:#6b7280}
+#bill .dk b{font-size:18px}
+#bill .dk div.r b{color:#b91c1c}
+#bill .sm{font-size:12.5px;color:#4b5563;margin:4px 0 0}
+#bill ul{margin:0;padding-left:16px}
+#bill li{margin-bottom:3px}
+#bill .bf{margin-top:auto;border-top:3px solid #c2410c;padding-top:10px;display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:12px;font-size:12.5px}
+#bill .bf i{display:block;font-style:normal;color:#6b7280}
+#bill .bf b{font-size:20px;color:#7c2d12}
+#bill .bf b.s{font-size:15px}
+#bill .disc{font-size:11.5px;color:#6b7280;margin-top:8px;text-align:center}
+
+@media (max-width:760px){
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header.top .note{display:none} main{padding:14px 12px 30px}
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ header.top,.noprint,.billbar,details{display:none!important}
+ main{padding:0;max-width:none}
+ .billwrap{overflow:visible;padding:0}
+ #bill{box-shadow:none;width:210mm;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
-<header>
+<header class="top">
  <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#173a25" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
  <h1>बिजली बिल कैलकुलेटर</h1>
  <div class="note"><span class="dot"></span>अनुमान केवल जानकारी हेतु · टैरिफ 2026-27</div>
 </header>
 <main>
- <div class="stepper" id="stepper"></div>
- <div id="view"></div>
+ <section class="card noprint">
+  <h2>अपना विवरण भरें</h2>
+  <p class="sub">ज़्यादातर जानकारी आपके पिछले बिल या सुविधा बिहार ऐप में मिल जाएगी। भरते ही नीचे का बिल अपने-आप बदल जाता है।</p>
+  <div class="grp">कनेक्शन</div>
+  <div>
+   <div class="seg" data-k="mode"><button data-v="pre">स्मार्ट प्रीपेड</button><button data-v="post">पोस्टपेड</button></div>
+   <div class="seg" data-k="cat"><button data-v="ds2">घरेलू शहरी (DS-II)</button><button data-v="nds2">दुकान / व्यावसायिक (NDS-II)</button></div>
+   <div class="seg" data-k="disc"><button data-v="sb">SBPDCL (दक्षिण)</button><button data-v="nb">NBPDCL (उत्तर)</button></div>
+  </div>
+  <div class="grp">भार एवं अवधि</div>
+  <div class="fields">
+   <div class="field"><label for="sl">स्वीकृत भार (kW)</label><input id="sl" type="number" min="0" step="0.5" inputmode="decimal"><small>बिल में "स्वीकृत भार"</small></div>
+   <div class="field"><label for="md" id="mdl">दर्ज भार (kW)</label><input id="md" type="number" min="0" step="0.01" inputmode="decimal"><small>महीने का सबसे अधिक भार; पता न हो तो स्वीकृत भार से कम रखें</small></div>
+   <div class="field"><label for="days">खपत अवधि (दिन)</label><input id="days" type="number" min="1" max="62" step="1" inputmode="numeric"><small>सामान्यतः 30 या 31</small></div>
+   <div class="field"><label for="bdate">बिल तिथि</label><input id="bdate" type="date"><small>अवधि इसी तिथि पर समाप्त मानी जाएगी</small></div>
+  </div>
+  <div class="grp">खपत</div>
+  <div class="fields" id="fpre">
+   <div class="field"><label for="u1"><span class="tod" style="background:#16a34a"></span>सुबह 9 – शाम 5 (यूनिट)</label><input id="u1" type="number" min="0" step="1" inputmode="numeric"><small>सस्ती दर (80%)</small></div>
+   <div class="field"><label for="u2"><span class="tod" style="background:#c2410c"></span>शाम 5 – रात 11 (यूनिट)</label><input id="u2" type="number" min="0" step="1" inputmode="numeric"><small>महँगी दर</small></div>
+   <div class="field"><label for="u3"><span class="tod" style="background:#1d4ed8"></span>रात 11 – सुबह 9 (यूनिट)</label><input id="u3" type="number" min="0" step="1" inputmode="numeric"><small>सामान्य दर; तीनों का पता न हो तो कुल यूनिट यहीं भरें</small></div>
+  </div>
+  <div class="fields" id="fpost">
+   <div class="field"><label for="total">कुल खपत (यूनिट)</label><input id="total" type="number" min="0" step="1" inputmode="numeric"><small>वर्तमान रीडिंग − पिछली रीडिंग</small></div>
+   <div class="field"><label for="exp">सोलर से ग्रिड को दी गई यूनिट</label><input id="exp" type="number" min="0" step="1" inputmode="numeric"><small>नेट मीटर न हो तो 0</small></div>
+  </div>
+  <div class="grp" id="gacc">बैलेंस (वैकल्पिक)</div>
+  <div class="fields" id="facc-pre">
+   <div class="field"><label for="ob">पिछला बैलेंस (₹)</label><input id="ob" type="number" step="0.01" inputmode="decimal"><small>अवधि की शुरुआत में मीटर बैलेंस</small></div>
+   <div class="field"><label for="rc">इस अवधि में रिचार्ज (₹)</label><input id="rc" type="number" min="0" step="1" inputmode="decimal"><small>कुल रिचार्ज राशि</small></div>
+  </div>
+  <div class="fields" id="facc-post">
+   <div class="field"><label for="arr">पिछला बकाया (₹)</label><input id="arr" type="number" min="0" step="0.01" inputmode="decimal"><small>न हो तो 0</small></div>
+   <div class="field"><label for="adv">अग्रिम जमा (₹)</label><input id="adv" type="number" min="0" step="0.01" inputmode="decimal"><small>पिछली ऑनलाइन छूट आदि; न हो तो 0</small></div>
+  </div>
+  <div class="err" id="err"></div>
+ </section>
+
+ <section class="card noprint" id="summary"></section>
+
+ <div class="billbar"><h2>नमूना बिल</h2><span class="muted">आपके भरे विवरण से बना · नया प्रस्तावित प्रारूप</span><span class="sp"></span><button class="b" id="print">प्रिंट / PDF सहेजें</button></div>
+ <div class="billwrap"><div id="bill"></div></div>
+
+ <details class="noprint"><summary>गणना के नियम</summary><div class="in muted" id="rules"></div></details>
+ <p class="muted noprint" style="margin-top:12px">शिकायत : 1912 · साइबर धोखाधड़ी : 1930 · सुविधा बिहार ऐप · wss.nbpdcl.co.in · wss.sbpdcl.co.in</p>
 </main>
-<div class="bar"><div class="wrap"><button class="b" id="back">पीछे</button><span class="err" id="err"></span><button class="b go" id="next">आगे</button></div></div>
 
 <script>
 /* ===== Tariff FY 2026-27 (BERC order 18-03-2026) and state subsidy ===== */
 const CAT={
  ds2:{name:'घरेलू शहरी (DS-II)',unit:'kW',rate:7.42,fixed:80,peak:1.10,free:true,sub:3.30,kva:false},
- nds2:{name:'व्यावसायिक / दुकान (NDS-II, 0.5–70 kW)',unit:'kVA',rate:7.73,fixed:300,peak:1.20,free:false,sub:2.06,kva:true}
+ nds2:{name:'व्यावसायिक (NDS-II)',unit:'kVA',rate:7.73,fixed:300,peak:1.20,free:false,sub:2.06,kva:true}
 };
-const S={step:0,mode:'pre',cat:'ds2',sl:2,md:1,days:30,u1:0,u2:0,u3:150,total:150,exp:0};
-const steps=['कनेक्शन','भार व अवधि','खपत','आपका बिल'];
+const DISC={sb:{name:'साउथ बिहार पावर डिस्ट्रीब्यूशन कंपनी लिमिटेड',web:'wss.sbpdcl.co.in'},nb:{name:'नॉर्थ बिहार पावर डिस्ट्रीब्यूशन कंपनी लिमिटेड',web:'wss.nbpdcl.co.in'}};
+const S={mode:'pre',cat:'ds2',disc:'sb',sl:2,md:1,days:30,u1:40,u2:30,u3:80,total:150,exp:0,bdate:'',ob:200,rc:500,arr:0,adv:0};
 const r2=x=>Math.round((x+1e-9)*100)/100, r3=x=>Math.round((x+1e-9)*1000)/1000;
 const rs=v=>'₹'+(v<0?'−':'')+Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const rr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const nf=v=>(+v).toLocaleString('en-IN');
 const $=id=>document.getElementById(id);
+const MON=['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+const p2=n=>String(n).padStart(2,'0');
+const dmy=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear();
+const dm=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1);
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 
 function calc(){
  const c=CAT[S.cat],pre=S.mode==='pre',days=+S.days;
@@ -133,100 +247,149 @@ function calc(){
  return out;
 }
 
-function stepper(){
- $('stepper').innerHTML=steps.map((s,i)=>(i?`<div class="line ${i<=S.step?'done':''}"></div>`:'')+`<div class="st ${i<S.step?'done':i===S.step?'on':''}"><i>${i<S.step?'✓':i+1}</i><span>${s}</span></div>`).join('');
- $('back').disabled=S.step===0; $('next').textContent=S.step===3?'फिर से शुरू करें':'आगे'; $('err').textContent='';
-}
-function opt(key,val,title,sub){return `<button class="opt ${S[key]===val?'sel':''}" data-k="${key}" data-v="${val}"><b>${title}</b><small>${sub}</small></button>`}
-function field(id,label,hint,step,val){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${val}"><small>${hint}</small></div>`}
 
-function render(){
- stepper(); const v=$('view'); const c=CAT[S.cat];
- if(S.step===0){
-  v.innerHTML=`<div class="card"><h2>आपका कनेक्शन कैसा है?</h2><p class="sub">मीटर का प्रकार और कनेक्शन की श्रेणी चुनें।</p>
-  <div class="opts">${opt('mode','pre','स्मार्ट प्रीपेड मीटर','रिचार्ज से चलता है')}${opt('mode','post','पोस्टपेड मीटर','हर माह बिल आता है')}</div>
-  <div class="opts">${opt('cat','ds2','घरेलू शहरी (DS-II)','125 यूनिट तक निःशुल्क')}${opt('cat','nds2','दुकान / व्यावसायिक (NDS-II)','0.5 से 70 kW तक')}</div>
-  <div class="tip">श्रेणी आपके बिल में "श्रेणी" के सामने लिखी होती है। अन्य श्रेणियाँ जल्द जोड़ी जाएँगी।</div></div>`;
- }
- if(S.step===1){
-  v.innerHTML=`<div class="card"><h2>कनेक्शन का भार और बिल के दिन कितने हैं?</h2><p class="sub">ये तीनों बातें आपके बिल पर लिखी होती हैं।</p>
-  ${field('sl','स्वीकृत भार (kW)','बिल में "स्वीकृत भार" — जैसे 1, 2, 5 kW','0.5',S.sl)}
-  ${field('md','दर्ज भार ('+(c.kva?'kVA':'kW')+')','महीने में सबसे अधिक भार जो मीटर ने दर्ज किया; पता न हो तो स्वीकृत भार से कम कोई संख्या रखें','0.01',S.md)}
-  ${field('days','खपत अवधि (दिन)','एक माह = 30.42 दिन माना जाता है; सामान्यतः 30 या 31','1',S.days)}
-  <div class="tip">फिक्स्ड चार्ज दर्ज भार या स्वीकृत भार का 75%, जो अधिक हो, उस पर लगता है।</div></div>`;
- }
- if(S.step===2){
-  if(S.mode==='pre') v.innerHTML=`<div class="card"><h2>इस अवधि में कितनी बिजली उपयोग हुई?</h2><p class="sub">स्मार्ट मीटर में समय के अनुसार दर लगती है। ऐप या बिल में तीनों समय की यूनिट दी होती है।</p>
-  <div class="row3">${field('u1','<span class="tod" style="background:#16a34a"></span>सुबह 9 – शाम 5','सस्ती दर (80%)','1',S.u1)}${field('u2','<span class="tod" style="background:#b45309"></span>शाम 5 – रात 11','महँगी दर','1',S.u2)}${field('u3','<span class="tod" style="background:#2563eb"></span>रात 11 – सुबह 9','सामान्य दर','1',S.u3)}</div>
-  <div class="tip">तीनों का पता न हो तो कुल यूनिट "रात 11 – सुबह 9" वाले खाने में भर दें; अनुमान सामान्य दर पर बनेगा।</div></div>`;
-  else v.innerHTML=`<div class="card"><h2>इस अवधि में कितनी बिजली उपयोग हुई?</h2><p class="sub">बिल में "कुल खपत" या मीटर रीडिंग का अंतर।</p>
-  ${field('total','कुल खपत (यूनिट)','वर्तमान रीडिंग − पिछली रीडिंग','1',S.total)}
-  ${field('exp','सोलर से ग्रिड को दी गई यूनिट (नेट मीटर)','सोलर नहीं है तो 0 रहने दें','1',S.exp)}</div>`;
- }
- if(S.step===3){const o=calc();v.innerHTML=result(o);}
- v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;render()});
- v.querySelectorAll('input').forEach(i=>i.oninput=()=>{S[i.id]=i.value});
-}
-
-function result(o){
- const pre=o.pre,c=o.c;
- let tiles=`<div class="tile main"><span>${pre?'आपके बैलेंस से कटेगा':'आपका बिल'}</span><b>${rs(o.bill)}</b></div>
-  <div class="tile"><span>कुल खपत</span><b>${o.units.toLocaleString('en-IN')} यूनिट</b></div>
-  <div class="tile"><span>सरकार ने दिया</span><b>${rs(o.govt)}</b></div>`;
- tiles+=pre?`<div class="tile"><span>महीने में रोज़ कटेगा (लगभग)</span><b>${rs(o.daily)}</b></div>`:`<div class="tile"><span>नियत तिथि तक जमा करें</span><b>${rr(o.due1)}</b></div>`;
- let rows=`<tr><td>ऊर्जा शुल्क (${pre?'समय अनुसार दर':o.units+' × ₹'+c.rate})${pre?`<div class="muted">${o.u1} × ₹${o.rOff} + ${o.u2} × ₹${o.rPk} + ${o.u3} × ₹${o.rN}</div>`:''}</td><td class="n">${rs(o.energy)}</td></tr>
-  <tr><td>फिक्स्ड चार्ज<div class="muted">${o.excess?Math.ceil(o.sl-1e-9):o.bd} ${c.unit} × ₹${c.fixed} × ${o.days} ÷ 30.42</div></td><td class="n">${rs(o.fixed)}</td></tr>`;
- if(o.excess) rows+=`<tr><td>आधिक्य डिमांड चार्ज<div class="muted">स्वीकृत भार से अधिक भाग पर दोगुना</div></td><td class="n">${rs(o.excess)}</td></tr>`;
- rows+=`<tr><td>विद्युत कर (ऊर्जा शुल्क का 6%)</td><td class="n">${rs(o.duty)}</td></tr><tr class="tot"><td>कुल शुल्क</td><td class="n">${rs(o.gross)}</td></tr>`;
- if(c.free){rows+=`<tr class="gov"><td>सरकार : ${o.free} निःशुल्क यूनिट<div class="muted">125 × ${o.days} ÷ 30.42 = ${o.freeLimit}</div></td><td class="n">− ${rs(o.freeVal)}</td></tr>`;
-  if(o.fixedSub) rows+=`<tr class="gov"><td>सरकार : फिक्स्ड चार्ज (निःशुल्क सीमा के भीतर खपत)</td><td class="n">− ${rs(o.fixedSub)}</td></tr>`;}
- if(o.subU) rows+=`<tr class="gov"><td>सरकार : ${o.subU} यूनिट × ₹${c.sub} अनुदान</td><td class="n">− ${rs(o.subV)}</td></tr>`;
- rows+=`<tr class="tot"><td>${pre?'आपके बैलेंस से कटने वाली राशि':'आपका बिल'}</td><td class="n">${rs(o.bill)}</td></tr>`;
- let pay='';
- if(!pre) pay=`<div class="card"><h2>कब कितना जमा करें?</h2><p class="sub">नियत तिथि = बिल जारी होने से 15 दिन। राशि पूर्ण रुपये में।</p>
-  <table><tr><td>नियत तिथि तक<div class="muted">1.5% छूट ${rs(o.rebate)} (विद्युत कर छोड़कर)</div></td><td class="n"><b>${rr(o.due1)}</b></td></tr>
-  <tr><td>नियत तिथि के बाद 10 दिन तक<div class="muted">न छूट, न अधिभार</div></td><td class="n">${rr(o.due2)}</td></tr>
-  <tr><td>उसके बाद<div class="muted">1.5% प्रति माह विलम्ब अधिभार</div></td><td class="n">${rr(o.due3)}</td></tr></table>
-  <div class="tip">ऑनलाइन (सुविधा बिहार ऐप / वेबसाइट) से नियत तिथि तक भुगतान पर अतिरिक्त 1% (${rs(o.online)}) अगले बिल में जमा होगा।</div></div>`;
- else pay=`<div class="card"><h2>बैलेंस से कटौती कैसे होगी?</h2><p class="sub">रोज़ केवल ऊर्जा शुल्क व कर कटते हैं; बाकी बिल बनने पर एक बार।</p>
-  <table><tr><td>महीने में रोज़ कटेगा (लगभग)<div class="muted">${c.free?'निःशुल्क सीमा पूरी होने के बाद, सामान्य दर पर':'सामान्य दर पर, फिक्स्ड चार्ज सहित'}</div></td><td class="n">${rs(o.daily)}</td></tr>
-  <tr><td>बिल बनने पर एक बार (इनवॉइस सेटलमेंट)<div class="muted">${o.settle>=0?'फिक्स्ड चार्ज व समय अनुसार दर का अंतर — कटेगा':'दिन में अधिक खपत से — वापस जमा होगा'}</div></td><td class="n">${o.settle>=0?'':'+ '}${rs(Math.abs(o.settle))}</td></tr>
-  <tr class="tot"><td>कुल</td><td class="n">${rs(o.bill)}</td></tr></table></div>`;
- const tips=[];
- if(!o.excess&&o.bd>Math.ceil(o.md-1e-9)&&!(c.free&&o.units<=o.freeLimit)) tips.push(`आपका दर्ज भार ${o.md} ${c.unit} है, पर फिक्स्ड चार्ज ${o.bd} ${c.unit} पर लगा (स्वीकृत भार का 75%, अगले पूर्ण ${c.unit} तक)। स्वीकृत भार उपयोग के अनुसार कम करवाने पर फिक्स्ड चार्ज घट सकता है।`);
- if(o.excess) tips.push('दर्ज भार स्वीकृत भार के 105% से अधिक है; भार बढ़वाने पर आधिक्य डिमांड चार्ज बचेगा।');
- if(pre&&o.u2>0) tips.push(`शाम 5–11 बजे की ${o.u2} यूनिट दिन में (सुबह 9–शाम 5) उपयोग करने पर ₹${r2(o.rPk-o.rOff)} प्रति यूनिट बचत।`);
- if(c.free&&o.units<=o.freeLimit) tips.push('आपकी खपत निःशुल्क सीमा के भीतर है — ऊर्जा शुल्क, कर व फिक्स्ड चार्ज सरकार दे रही है।');
- return `<div class="card"><h2>आपका अनुमानित बिल</h2><p class="sub">${pre?'स्मार्ट प्रीपेड':'पोस्टपेड'} · ${c.name} · ${o.days} दिन</p><div class="tiles">${tiles}</div>
-  ${tips.map(t=>`<div class="tip amber">${t}</div>`).join('')}</div>
-  ${pay}
-  <details><summary>सभी संख्याएँ</summary><div class="in"><table>${rows}</table></div></details>
-  <details><summary>गणना के नियम</summary><div class="in muted">
-  • ऊर्जा दर ₹${c.rate} प्रति ${c.kva?'kVAh':'यूनिट'}; प्रीपेड पर ₹0.25 छूट; स्मार्ट मीटर पर सुबह 9–शाम 5 80%, शाम 5–रात 11 ${Math.round(c.peak*100)}%, शेष समय 100%।<br>
-  • फिक्स्ड चार्ज ₹${c.fixed} प्रति ${c.unit} प्रति माह (30.42 दिन); दर्ज भार या स्वीकृत भार का 75%, जो अधिक हो (अगले पूर्ण ${c.unit} तक)।<br>
-  • विद्युत कर ऊर्जा शुल्क का 6%।<br>
-  ${c.free?'• घरेलू : 125 × दिन ÷ 30.42 यूनिट तक ऊर्जा शुल्क, कर व फिक्स्ड चार्ज निःशुल्क; अधिक यूनिट पर ₹3.30 प्रति यूनिट अनुदान।<br>':'• व्यावसायिक (NDS-II) : सभी यूनिट पर ₹2.06 प्रति kVAh अनुदान; स्वीकृत भार kW को kVA में बदलने हेतु ÷ 0.9।<br>'}
-  • पोस्टपेड : नियत तिथि तक 1.5% छूट (विद्युत कर छोड़कर), ऑनलाइन पर अतिरिक्त 1% अगले बिल में; 10 दिन बाद 1.5% प्रति माह अधिभार।<br>
-  • यह केवल अनुमान है; पुराना बकाया, अग्रिम, किस्त, FPPCA एवं अन्य समायोजन इसमें शामिल नहीं हैं। वास्तविक राशि आपके बिल के अनुसार होगी।</div></div>
-  <div class="muted">शिकायत : 1912 · साइबर धोखाधड़ी : 1930 · सुविधा बिहार ऐप · wss.nbpdcl.co.in · wss.sbpdcl.co.in</div>`;
-}
 
 function validate(){
- if(S.step===1){
-  if(!(+S.sl>0)) return 'स्वीकृत भार भरें';
-  if(!(+S.days>0&&+S.days<=62)) return 'खपत अवधि 1 से 62 दिन के बीच भरें';
-  if(+S.md<0) return 'दर्ज भार सही भरें';
- }
- if(S.step===2){
-  if(S.mode==='pre'&&(+S.u1+(+S.u2)+(+S.u3))<=0) return 'कम से कम एक खाने में यूनिट भरें';
-  if(S.mode==='post'&&!(+S.total>0)) return 'कुल खपत भरें';
-  if(S.mode==='post'&&+S.exp>+S.total) return 'सोलर निर्यात कुल खपत से अधिक नहीं हो सकता';
- }
- return '';
+ const bad=[];
+ if(!(+S.sl>0)) bad.push(['sl','स्वीकृत भार भरें']);
+ if(!(+S.md>=0)||S.md==='') bad.push(['md','दर्ज भार सही भरें']);
+ if(!(+S.days>=1&&+S.days<=62)) bad.push(['days','खपत अवधि 1 से 62 दिन के बीच भरें']);
+ if(S.mode==='pre'&&!((+S.u1||0)+(+S.u2||0)+(+S.u3||0)>0)) bad.push(['u3','कम से कम एक समय की यूनिट भरें']);
+ if(S.mode==='post'&&!(+S.total>0)) bad.push(['total','कुल खपत भरें']);
+ if(S.mode==='post'&&+S.exp>+S.total) bad.push(['exp','सोलर निर्यात कुल खपत से अधिक नहीं हो सकता']);
+ return bad;
 }
-$('next').onclick=()=>{if(S.step===3){S.step=0;render();return}const e=validate();if(e){$('err').textContent=e;return}S.step++;render();scrollTo({top:0,behavior:'smooth'})};
-$('back').onclick=()=>{if(S.step>0){S.step--;render()}};
-render();
+
+function summary(o){
+ const pre=o.pre,c=o.c;
+ let t=`<div class="tile main"><span>${pre?'इस माह का बिल (बैलेंस से)':'आपका बिल'}</span><b>${rs(o.bill)}</b></div>
+  <div class="tile"><span>कुल खपत</span><b>${nf(o.units)} ${c.kva?'kVAh':'यूनिट'}</b></div>
+  <div class="tile"><span>सरकार ने दिया</span><b>${rs(o.govt)}</b></div>`;
+ t+=pre?`<div class="tile"><span>शेष बैलेंस</span><b>${rs(o.close)}</b></div>`:`<div class="tile"><span>नियत तिथि तक जमा करें</span><b>${rr(o.due1)}</b></div>`;
+ return `<h2>आपका अनुमान</h2><p class="sub">${pre?'स्मार्ट प्रीपेड':'पोस्टपेड'} · ${c.name} · ${o.days} दिन</p><div class="tiles">${t}</div>${o.tips.map(x=>`<div class="tip amber">${x}</div>`).join('')}`;
+}
+
+function tipsFor(o){
+ const c=o.c,T=[];
+ if(!o.excess&&o.bd>Math.ceil(o.md-1e-9)&&!(c.free&&o.units<=o.freeLimit)){
+  const need=Math.max(1,Math.ceil(o.md/0.75-1e-9)); const nb=Math.max(Math.ceil(o.md-1e-9),Math.ceil(0.75*need-1e-9));
+  const save=r2((o.bd-nb)*c.fixed*o.days/30.42);
+  T.push(`दर्ज भार ${o.md} ${c.unit} है; फिक्स्ड चार्ज स्वीकृत भार ${S.sl} kW के 75% (${o.bd} ${c.unit}) पर लगा।`+(save>0&&!c.kva?` भार ${need} kW करवाने पर लगभग ${rr(save)} प्रति बिल कम लगेगा।`:' स्वीकृत भार उपयोग के अनुसार कम करवाने पर फिक्स्ड चार्ज घट सकता है।'));
+ }
+ if(o.excess) T.push('दर्ज भार स्वीकृत भार के 105% से अधिक है; भार ऑनलाइन बढ़वाने पर आधिक्य डिमांड चार्ज बचेगा।');
+ if(o.pre&&o.u2>0) T.push(`शाम 5–11 बजे की ${nf(o.u2)} यूनिट दिन में (सुबह 9–शाम 5) उपयोग करने पर ₹${r2(o.rPk-o.rOff)} प्रति यूनिट कम लगेगा।`);
+ if(!o.pre) T.push('समय पर ऑनलाइन भुगतान करें : 1.5% छूट अभी और 1% अगले बिल में।');
+ if(c.free&&o.units<=o.freeLimit) T.push('खपत निःशुल्क सीमा के भीतर है — ऊर्जा शुल्क, कर व फिक्स्ड चार्ज राज्य सरकार दे रही है।');
+ return T;
+}
+
+function billHTML(o){
+ const c=o.c,pre=o.pre,D=DISC[S.disc];
+ const bd=S.bdate?new Date(S.bdate+'T00:00:00'):new Date();
+ const st=addD(bd,-Math.round(o.days));
+ const due=addD(bd,15), grace=addD(bd,25);
+ const bno=bd.getFullYear()+p2(bd.getMonth()+1)+'XXXXXXXXXX';
+ const head=`<div class="bh"><div class="bl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+  <div class="bt"><b>${D.name}</b><span>${pre?'स्मार्ट प्रीपेड बिजली बिल':'बिजली बिल'} · ${MON[bd.getMonth()]} ${bd.getFullYear()}</span></div>
+  <div class="bm"><span class="tag">नमूना – कैलकुलेटर अनुमान</span><br>बिल संख्या : ${bno}<br>बिल तिथि : ${dmy(bd)}</div></div>
+  <div class="cons"><div><i>उपभोक्ता का नाम</i><b>[उपभोक्ता का नाम]</b><i>पता</i><b>[पता]</b></div>
+  <div><i>उपभोक्ता संख्या</i><b>XXXXXXXXXX</b><i>मोबाइल</i><b>XX*****XXX</b></div>
+  <div><i>श्रेणी</i><b>${c.name}</b><i>स्वीकृत भार · दर्ज भार</i><b>${nf(S.sl)} kW · ${nf(o.md)} ${c.unit}</b></div>
+  <div><i>${pre?'खपत अवधि':'रीडिंग अवधि'}</i><b>${dm(st)} – ${dmy(bd)} (${nf(o.days)} दिन)</b></div></div>`;
+ let hero;
+ if(pre){
+  hero=`<div class="hero"><h3>आपका प्रीपेड बैलेंस</h3><div class="bal">
+   <div class="k"><i>${dmy(st)} को बैलेंस</i><b>${rs(o.ob)}</b></div><div class="op" style="color:#15803d">+</div>
+   <div class="k"><i>इस माह रिचार्ज</i><b style="color:#15803d">${rs(o.rc)}</b></div><div class="op" style="color:#b91c1c">−</div>
+   <div class="k"><i>इस माह का बिल</i><b style="color:#b91c1c">${rs(o.bill)}</b></div><div class="op">=</div>
+   <div class="k fin"><i>${dmy(bd)} को शेष बैलेंस</i><b>${rs(o.close)}</b></div></div>
+   <p>${o.close<0?'बैलेंस ऋणात्मक है — बिजली कटने से बचने के लिए तुरंत रिचार्ज करें।':o.close<300?'बैलेंस कम है। बिजली कटने से बचने के लिए समय पर रिचार्ज करें।':'समय पर रिचार्ज करते रहें।'} बैलेंस ₹2,000 या अधिक लगातार 3 माह रखने पर RBI बैंक दर से ब्याज मिलता है।</p></div>`;
+ } else {
+  hero=`<div class="hero"><h3>आपको कितना और कब तक जमा करना है</h3><div class="pays">
+   <div class="k fin"><i>${dmy(due)} तक जमा करें</i><b>${rr(o.pd1)}</b><small>1.5% छूट ${rs(o.rebate)} सहित</small></div>
+   <div class="k"><i>${dmy(grace)} तक</i><b>${rr(o.pd2)}</b><small>न छूट, न अधिभार</small></div>
+   <div class="k late"><i>${dmy(grace)} के बाद</i><b>${rr(o.pd3)}</b><small>1.5% प्रति माह विलम्ब अधिभार</small></div></div>
+   <p>नियत तिथि तक ऑनलाइन (सुविधा बिहार ऐप / वेबसाइट) भुगतान पर अतिरिक्त 1% छूट (${rs(o.online)}) अगले बिल में अग्रिम के रूप में जमा होगी।</p></div>`;
+ }
+ const U=o.units||1;
+ const use=pre?`<div class="todbar">${o.u1?`<div style="background:#15803d;width:${o.u1/U*100}%">${nf(o.u1)}</div>`:''}${o.u2?`<div style="background:#c2410c;width:${o.u2/U*100}%">${nf(o.u2)}</div>`:''}${o.u3?`<div style="background:#1d4ed8;width:${o.u3/U*100}%">${nf(o.u3)}</div>`:''}</div>
+   <div class="todl"><div><b style="color:#15803d">सस्ती ₹${o.rOff}</b><br>सुबह 9 – शाम 5</div><div><b style="color:#c2410c">महँगी ₹${o.rPk}</b><br>शाम 5 – रात 11</div><div><b style="color:#1d4ed8">सामान्य ₹${o.rN}</b><br>रात 11 – सुबह 9</div></div>`
+  :`<div class="rd"><div><i>कुल खपत</i><b>${nf(S.total)}</b></div><div><i>सोलर से ग्रिड</i><b>${nf(+S.exp||0)}</b></div><div><i>औसत प्रतिदिन</i><b>${(o.units/o.days).toFixed(1)} यूनिट</b></div></div>`;
+ const useBox=`<div class="box use"><div class="uh"><h3>आपकी बिजली खपत</h3><span><b>${nf(o.units)}</b> ${c.kva?'kVAh':'यूनिट'}</span></div>${use}
+  <p class="sm">${c.free?`इस ${pre?'माह':'बिल'} में ${o.free} यूनिट निःशुल्क (125 × ${nf(o.days)} ÷ 30.42 = ${o.freeLimit})`+(o.subU?` · ${nf(o.subU)} यूनिट पर सरकारी अनुदान`:''):`सभी ${nf(o.units)} kVAh पर ₹${c.sub.toFixed(2)} प्रति kVAh सरकारी अनुदान`}</p>
+  <p class="sm">औसत प्रतिदिन ${(o.units/o.days).toFixed(1)} ${c.kva?'kVAh':'यूनिट'}</p></div>`;
+ const fx=o.excess?Math.ceil(o.sl-1e-9):o.bd;
+ let how=`<div class="ln"><span>ऊर्जा शुल्क (${nf(o.units)} ${c.kva?'kVAh':'यूनिट'}, ${pre?'समय अनुसार दर':'× ₹'+c.rate})</span><span>${rs(o.energy)}</span></div>
+  <div class="ln"><span>फिक्स्ड चार्ज (${fx} ${c.unit} × ₹${c.fixed} × ${nf(o.days)}/30.42)</span><span>${rs(o.fixed)}</span></div>
+  <div class="ln"><span>विद्युत कर (ऊर्जा शुल्क का 6%)</span><span>${rs(o.duty)}</span></div>
+  <div class="ln"><span>आधिक्य डिमांड चार्ज</span><span>${rs(o.excess)}</span></div>
+  <div class="ln t"><span>कुल शुल्क</span><span>${rs(o.gross)}</span></div>`;
+ if(c.free) how+=`<div class="ln g"><span>सरकार : ${o.free} निःशुल्क यूनिट</span><span>− ${rs(o.freeVal)}</span></div>`;
+ if(o.fixedSub) how+=`<div class="ln g"><span>सरकार : फिक्स्ड चार्ज (निःशुल्क सीमा में)</span><span>− ${rs(o.fixedSub)}</span></div>`;
+ if(o.subU) how+=`<div class="ln g"><span>सरकार : ${nf(o.subU)} ${c.kva?'kVAh':'यूनिट'} × ₹${c.sub.toFixed(2)} अनुदान</span><span>− ${rs(o.subV)}</span></div>`;
+ if(pre) how+=`<div class="ln f"><span>आपका बिल</span><span>${rs(o.bill)}</span></div>`;
+ else {
+  how+=`<div class="ln t"><span>इस माह का बिल</span><span>${rs(o.bill)}</span></div>`;
+  if(o.arr) how+=`<div class="ln"><span>पिछला बकाया</span><span>${rs(o.arr)}</span></div>`;
+  if(o.adv) how+=`<div class="ln"><span>पिछला अग्रिम जमा</span><span>− ${rs(o.adv)}</span></div>`;
+  how+=`<div class="ln f"><span>कुल देय राशि</span><span>${rs(o.payable)}</span></div>`;
+ }
+ how+=`<div class="gv">इस ${pre?'माह':'बिल में'} राज्य सरकार ने ${pre?'आपके बिल में ':''}${rs(o.govt)} का अनुदान दिया।</div>`;
+ const howBox=`<div class="box how"><h3>इस ${pre?'माह का बिल':'बिल की राशि'} कैसे ${pre?'बना':'बनी'}</h3>${how}</div>`;
+ const dly=pre?`<div class="box dly"><h3>रोज़ की कटौती और मासिक समायोजन (इनवॉइस सेटलमेंट)</h3>
+  <div class="dk"><div><i>माह में रोज़ कटा (ऊर्जा शुल्क + विद्युत कर)</i><b>${rs(o.daily)}</b></div><div><i>मासिक बिल</i><b>${rs(o.bill)}</b></div><div class="r"><i>बिल बनने पर एक बार ${o.settle>=0?'कटा':'जमा'}</i><b>${rs(Math.abs(o.settle))}</b></div></div>
+  <p class="sm">रोज़ केवल ऊर्जा शुल्क एवं विद्युत कर कटते हैं। फिक्स्ड चार्ज${c.free?' (निःशुल्क यूनिट से अधिक खपत पर)':''}, आधिक्य डिमांड चार्ज, अन्य शुल्क और समय अनुसार दर का अंतर मासिक बिल के बाद एक बार में कटता या जमा होता है। यह नया शुल्क नहीं है।</p></div>`:'';
+ const arrBox=pre?`<div class="box arr"><h3>पुराना बकाया (पोस्टपेड)</h3><div class="ln"><span>बकाया</span><span>₹0.00</span></div><div class="ln"><span>इस माह कटी किस्त</span><span>₹0.00</span></div>
+   <p class="sm">बकाया होने पर ₹10,000 तक 12 माह, ₹15,000 तक 18 माह, अधिक पर 24 माह में दैनिक किस्त।</p></div>`
+  :`<div class="box arr"><h3>बकाया एवं अग्रिम</h3><div class="ln"><span>पिछला बकाया</span><span>${rs(o.arr)}</span></div><div class="ln"><span>अग्रिम जमा (समायोजित)</span><span style="color:#15803d">${rs(o.adv)}</span></div>
+   <p class="sm">नियत तिथि के 10 दिन बाद भी बकाया रहने पर नियत तिथि से 1.5% प्रति माह विलम्ब अधिभार।</p></div>`;
+ const sug=`<div class="box sug"><h3>आपके लिए सुझाव</h3><ul>${(o.tips.length?o.tips:['बिजली की बचत के लिए ऊर्जा दक्ष उपकरण (5 स्टार) का उपयोग करें।']).map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+ const foot=`<div class="bf"><div><i>बिल / आपूर्ति शिकायत</i><b>1912</b></div><div><i>साइबर धोखाधड़ी</i><b>1930</b></div><div><i>${pre?'रिचार्ज':'भुगतान'} एवं पूरा विवरण</i><b class="s">सुविधा बिहार ऐप · ${D.web}</b></div></div>
+  <div class="disc">यह कैलकुलेटर से बना नमूना है, वास्तविक बिल नहीं। पुराना बकाया किस्त, FPPCA, अग्रिम पर ब्याज एवं अन्य समायोजन शामिल नहीं हैं।</div>`;
+ return head+hero+`<div class="two">${useBox}${howBox}</div>`+dly+`<div class="two">${arrBox}${sug}</div>`+foot;
+}
+
+function rules(c){
+ return `• ऊर्जा दर ₹${c.rate} प्रति ${c.kva?'kVAh':'यूनिट'}; प्रीपेड पर ₹0.25 छूट; स्मार्ट मीटर पर सुबह 9–शाम 5 80%, शाम 5–रात 11 ${Math.round(c.peak*100)}%, शेष समय 100%।<br>
+ • फिक्स्ड चार्ज ₹${c.fixed} प्रति ${c.unit} प्रति माह (30.42 दिन); दर्ज भार या स्वीकृत भार का 75%, जो अधिक हो (अगले पूर्ण ${c.unit} तक)। स्वीकृत भार के 105% से अधिक पर अधिक भाग पर दोगुना।<br>
+ • विद्युत कर ऊर्जा शुल्क का 6%।<br>
+ ${c.free?'• घरेलू : 125 × दिन ÷ 30.42 यूनिट तक ऊर्जा शुल्क, कर व फिक्स्ड चार्ज निःशुल्क; अधिक यूनिट पर ₹3.30 प्रति यूनिट अनुदान।<br>':'• व्यावसायिक (NDS-II) : सभी kVAh पर ₹2.06 अनुदान; स्वीकृत भार kW को kVA में बदलने हेतु ÷ 0.9।<br>'}
+ • प्रीपेड : रोज़ केवल ऊर्जा शुल्क व विद्युत कर कटते हैं; शेष बिल बनने पर एक बार (इनवॉइस सेटलमेंट)।<br>
+ • पोस्टपेड : नियत तिथि (बिल से 15 दिन) तक 1.5% छूट (विद्युत कर छोड़कर), ऑनलाइन पर अतिरिक्त 1% अगले बिल में; उसके 10 दिन बाद 1.5% प्रति माह अधिभार। राशि पूर्ण रुपये में।<br>
+ • यह केवल अनुमान है; पुराना बकाया किस्त, FPPCA, अग्रिम पर ब्याज एवं अन्य समायोजन शामिल नहीं हैं। वास्तविक राशि आपके बिल के अनुसार होगी।`;
+}
+
+function update(){
+ const pre=S.mode==='pre';
+ document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',S[g.dataset.k]===b.dataset.v)));
+ $('fpre').style.display=pre?'':'none'; $('fpost').style.display=pre?'none':'';
+ $('facc-pre').style.display=pre?'':'none'; $('facc-post').style.display=pre?'none':'';
+ $('gacc').textContent=pre?'बैलेंस (वैकल्पिक)':'बकाया / अग्रिम (वैकल्पिक)';
+ $('mdl').textContent='दर्ज भार ('+(CAT[S.cat].kva?'kVA':'kW')+')';
+ document.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
+ const bad=validate();
+ bad.forEach(([id])=>$(id).classList.add('bad'));
+ $('err').textContent=bad.map(b=>b[1]).join(' · ');
+ if(bad.length){$('summary').style.opacity=.45;$('bill').style.opacity=.45;return}
+ $('summary').style.opacity=1;$('bill').style.opacity=1;
+ const o=calc();
+ o.tips=tipsFor(o);
+ if(pre){o.ob=r2(+S.ob||0);o.rc=r2(+S.rc||0);o.close=r2(o.ob+o.rc-o.bill)}
+ else{o.arr=r2(+S.arr||0);o.adv=r2(+S.adv||0);o.payable=r2(o.bill+o.arr-o.adv);
+  o.pd1=Math.round(o.payable-o.rebate);o.pd2=Math.round(o.payable);o.pd3=Math.round(o.payable+r2(o.payable*0.015))}
+ $('summary').innerHTML=summary(o);
+ $('bill').innerHTML=billHTML(o);
+ $('rules').innerHTML=rules(o.c);
+}
+
+/* wire up */
+const today=new Date(); S.bdate=today.getFullYear()+'-'+p2(today.getMonth()+1)+'-'+p2(today.getDate());
+['sl','md','days','bdate','u1','u2','u3','total','exp','ob','rc','arr','adv'].forEach(id=>{const i=$(id);i.value=S[id];i.addEventListener('input',()=>{S[id]=i.value;update()})});
+document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{S[g.dataset.k]=b.dataset.v;update()}));
+$('print').onclick=()=>window.print();
+function fit(){const b=$('bill'),w=b.parentElement.clientWidth;b.style.zoom=w<794?(w/794).toFixed(3):''}
+addEventListener('resize',fit);addEventListener('beforeprint',()=>$('bill').style.zoom='');addEventListener('afterprint',fit);fit();
+update();
 </script>
 </body>
 </html>
