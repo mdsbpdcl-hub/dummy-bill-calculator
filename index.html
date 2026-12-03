@@ -216,7 +216,7 @@ function calc(){
  const energy=pre?r2(u1*rOff+u2*rPk+u3*rN):r2(units*c.rate);
  const sl=c.kva?r2(S.sl/0.9):+S.sl, md=+S.md;
  const bd=Math.ceil(Math.max(md,0.75*sl)-1e-9);
- let fixed=r2(Math.min(bd,Math.ceil(sl-1e-9))*c.fixed*days/30.42), excess=0;
+ let fixed, excess=0;
  if(md>1.05*sl){excess=r2(Math.ceil(md-sl-1e-9)*c.fixed*2*days/30.42);fixed=r2(Math.ceil(sl-1e-9)*c.fixed*days/30.42)}
  else fixed=r2(bd*c.fixed*days/30.42);
  const duty=r2(energy*0.06);
@@ -237,7 +237,6 @@ function calc(){
   const netDuty=r2(duty-dutySub);
   const base=Math.max(0,r2(bill-netDuty));
   out.rebate=r2(base*0.015); out.online=r2(base*0.01); out.dps=r2(bill*0.015);
-  out.due1=Math.round(bill-out.rebate); out.due2=Math.round(bill); out.due3=Math.round(bill+out.dps);
  } else {
   const chargeU=c.free?Math.max(0,units-freeLimit):units;
   const en=r2(chargeU*rN), d=r2(en*0.06);
@@ -265,7 +264,7 @@ function summary(o){
  let t=`<div class="tile main"><span>${pre?'इस माह का बिल (बैलेंस से)':'आपका बिल'}</span><b>${rs(o.bill)}</b></div>
   <div class="tile"><span>कुल खपत</span><b>${nf(o.units)} ${c.kva?'kVAh':'यूनिट'}</b></div>
   <div class="tile"><span>सरकार ने दिया</span><b>${rs(o.govt)}</b></div>`;
- t+=pre?`<div class="tile"><span>शेष बैलेंस</span><b>${rs(o.close)}</b></div>`:`<div class="tile"><span>नियत तिथि तक जमा करें</span><b>${rr(o.due1)}</b></div>`;
+ t+=pre?`<div class="tile"><span>शेष बैलेंस</span><b>${rs(o.close)}</b></div>`:`<div class="tile"><span>नियत तिथि तक जमा करें</span><b>${rr(o.pd1)}</b></div>`;
  return `<h2>आपका अनुमान</h2><p class="sub">${pre?'स्मार्ट प्रीपेड':'पोस्टपेड'} · ${c.name} · ${o.days} दिन</p><div class="tiles">${t}</div>${o.tips.map(x=>`<div class="tip amber">${x}</div>`).join('')}`;
 }
 
@@ -274,7 +273,7 @@ function tipsFor(o){
  if(!o.excess&&o.bd>Math.ceil(o.md-1e-9)&&!(c.free&&o.units<=o.freeLimit)){
   const need=Math.max(1,Math.ceil(o.md/0.75-1e-9)); const nb=Math.max(Math.ceil(o.md-1e-9),Math.ceil(0.75*need-1e-9));
   const save=r2((o.bd-nb)*c.fixed*o.days/30.42);
-  T.push(`दर्ज भार ${o.md} ${c.unit} है; फिक्स्ड चार्ज स्वीकृत भार ${S.sl} kW के 75% (${o.bd} ${c.unit}) पर लगा।`+(save>0&&!c.kva?` भार ${need} kW करवाने पर लगभग ${rr(save)} प्रति बिल कम लगेगा।`:' स्वीकृत भार उपयोग के अनुसार कम करवाने पर फिक्स्ड चार्ज घट सकता है।'));
+  T.push(`दर्ज भार ${o.md} ${c.unit} है; फिक्स्ड चार्ज स्वीकृत भार ${S.sl} kW${c.kva?` (${nf(o.sl)} kVA)`:''} के 75% (${o.bd} ${c.unit}) पर लगा।`+(save>0&&!c.kva?` भार ${need} kW करवाने पर लगभग ${rr(save)} प्रति बिल कम लगेगा।`:' स्वीकृत भार उपयोग के अनुसार कम करवाने पर फिक्स्ड चार्ज घट सकता है।'));
  }
  if(o.excess) T.push('दर्ज भार स्वीकृत भार के 105% से अधिक है; भार ऑनलाइन बढ़वाने पर आधिक्य डिमांड चार्ज बचेगा।');
  if(o.pre&&o.u2>0) T.push(`शाम 5–11 बजे की ${nf(o.u2)} यूनिट दिन में (सुबह 9–शाम 5) उपयोग करने पर ₹${r2(o.rPk-o.rOff)} प्रति यूनिट कम लगेगा।`);
@@ -337,12 +336,12 @@ function billHTML(o){
  how+=`<div class="gv">इस ${pre?'माह':'बिल में'} राज्य सरकार ने ${pre?'आपके बिल में ':''}${rs(o.govt)} का अनुदान दिया।</div>`;
  const howBox=`<div class="box how"><h3>इस ${pre?'माह का बिल':'बिल की राशि'} कैसे ${pre?'बना':'बनी'}</h3>${how}</div>`;
  const dly=pre?`<div class="box dly"><h3>रोज़ की कटौती और मासिक समायोजन (इनवॉइस सेटलमेंट)</h3>
-  <div class="dk"><div><i>माह में रोज़ कटा (ऊर्जा शुल्क + विद्युत कर)</i><b>${rs(o.daily)}</b></div><div><i>मासिक बिल</i><b>${rs(o.bill)}</b></div><div class="r"><i>बिल बनने पर एक बार ${o.settle>=0?'कटा':'जमा'}</i><b>${rs(Math.abs(o.settle))}</b></div></div>
-  <p class="sm">रोज़ केवल ऊर्जा शुल्क एवं विद्युत कर कटते हैं। फिक्स्ड चार्ज${c.free?' (निःशुल्क यूनिट से अधिक खपत पर)':''}, आधिक्य डिमांड चार्ज, अन्य शुल्क और समय अनुसार दर का अंतर मासिक बिल के बाद एक बार में कटता या जमा होता है। यह नया शुल्क नहीं है।</p></div>`:'';
+  <div class="dk"><div><i>माह में रोज़ कटा (ऊर्जा शुल्क + विद्युत कर${c.free?'':' + फिक्स्ड चार्ज'})</i><b>${rs(o.daily)}</b></div><div><i>मासिक बिल</i><b>${rs(o.bill)}</b></div><div class="r"><i>बिल बनने पर एक बार ${o.settle>=0?'कटा':'जमा'}</i><b>${rs(Math.abs(o.settle))}</b></div></div>
+  <p class="sm">${c.free?'रोज़ केवल ऊर्जा शुल्क एवं विद्युत कर कटते हैं। फिक्स्ड चार्ज (निःशुल्क यूनिट से अधिक खपत पर),':'रोज़ ऊर्जा शुल्क, विद्युत कर एवं फिक्स्ड चार्ज कटते हैं।'} आधिक्य डिमांड चार्ज, अन्य शुल्क और समय अनुसार दर का अंतर मासिक बिल के बाद एक बार में कटता या जमा होता है। यह नया शुल्क नहीं है।</p></div>`:'';
  const arrBox=pre?`<div class="box arr"><h3>पुराना बकाया (पोस्टपेड)</h3><div class="ln"><span>बकाया</span><span>₹0.00</span></div><div class="ln"><span>इस माह कटी किस्त</span><span>₹0.00</span></div>
    <p class="sm">बकाया होने पर ₹10,000 तक 12 माह, ₹15,000 तक 18 माह, अधिक पर 24 माह में दैनिक किस्त।</p></div>`
   :`<div class="box arr"><h3>बकाया एवं अग्रिम</h3><div class="ln"><span>पिछला बकाया</span><span>${rs(o.arr)}</span></div><div class="ln"><span>अग्रिम जमा (समायोजित)</span><span style="color:#15803d">${rs(o.adv)}</span></div>
-   <p class="sm">नियत तिथि के 10 दिन बाद भी बकाया रहने पर नियत तिथि से 1.5% प्रति माह विलम्ब अधिभार।</p></div>`;
+   <p class="sm">नियत तिथि के 10 दिन बाद भी बकाया रहने पर नियत तिथि से 1.5% प्रति माह विलम्ब अधिभार (इस माह के बिल पर)।</p></div>`;
  const sug=`<div class="box sug"><h3>आपके लिए सुझाव</h3><ul>${(o.tips.length?o.tips:['बिजली की बचत के लिए ऊर्जा दक्ष उपकरण (5 स्टार) का उपयोग करें।']).map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
  const foot=`<div class="bf"><div><i>बिल / आपूर्ति शिकायत</i><b>1912</b></div><div><i>साइबर धोखाधड़ी</i><b>1930</b></div><div><i>${pre?'रिचार्ज':'भुगतान'} एवं पूरा विवरण</i><b class="s">सुविधा बिहार ऐप · ${D.web}</b></div></div>
   <div class="disc">यह कैलकुलेटर से बना नमूना है, वास्तविक बिल नहीं। पुराना बकाया किस्त, FPPCA, अग्रिम पर ब्याज एवं अन्य समायोजन शामिल नहीं हैं।</div>`;
@@ -354,7 +353,7 @@ function rules(c){
  • फिक्स्ड चार्ज ₹${c.fixed} प्रति ${c.unit} प्रति माह (30.42 दिन); दर्ज भार या स्वीकृत भार का 75%, जो अधिक हो (अगले पूर्ण ${c.unit} तक)। स्वीकृत भार के 105% से अधिक पर अधिक भाग पर दोगुना।<br>
  • विद्युत कर ऊर्जा शुल्क का 6%।<br>
  ${c.free?'• घरेलू : 125 × दिन ÷ 30.42 यूनिट तक ऊर्जा शुल्क, कर व फिक्स्ड चार्ज निःशुल्क; अधिक यूनिट पर ₹3.30 प्रति यूनिट अनुदान।<br>':'• व्यावसायिक (NDS-II) : सभी kVAh पर ₹2.06 अनुदान; स्वीकृत भार kW को kVA में बदलने हेतु ÷ 0.9।<br>'}
- • प्रीपेड : रोज़ केवल ऊर्जा शुल्क व विद्युत कर कटते हैं; शेष बिल बनने पर एक बार (इनवॉइस सेटलमेंट)।<br>
+ • प्रीपेड : रोज़ ${c.free?'केवल ऊर्जा शुल्क व विद्युत कर':'ऊर्जा शुल्क, विद्युत कर व फिक्स्ड चार्ज'} कटते हैं; शेष बिल बनने पर एक बार (इनवॉइस सेटलमेंट)।<br>
  • पोस्टपेड : नियत तिथि (बिल से 15 दिन) तक 1.5% छूट (विद्युत कर छोड़कर), ऑनलाइन पर अतिरिक्त 1% अगले बिल में; उसके 10 दिन बाद 1.5% प्रति माह अधिभार। राशि पूर्ण रुपये में।<br>
  • यह केवल अनुमान है; पुराना बकाया किस्त, FPPCA, अग्रिम पर ब्याज एवं अन्य समायोजन शामिल नहीं हैं। वास्तविक राशि आपके बिल के अनुसार होगी।`;
 }
@@ -376,7 +375,7 @@ function update(){
  o.tips=tipsFor(o);
  if(pre){o.ob=r2(+S.ob||0);o.rc=r2(+S.rc||0);o.close=r2(o.ob+o.rc-o.bill)}
  else{o.arr=r2(+S.arr||0);o.adv=r2(+S.adv||0);o.payable=r2(o.bill+o.arr-o.adv);
-  o.pd1=Math.round(o.payable-o.rebate);o.pd2=Math.round(o.payable);o.pd3=Math.round(o.payable+r2(o.payable*0.015))}
+  o.pd1=Math.round(o.payable-o.rebate);o.pd2=Math.round(o.payable);o.pd3=Math.round(o.payable+o.dps)}
  $('summary').innerHTML=summary(o);
  $('bill').innerHTML=billHTML(o);
  $('rules').innerHTML=rules(o.c);
