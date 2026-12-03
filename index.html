@@ -316,21 +316,21 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
    sub   : state subsidy per subsidised unit (editable on the page)                                  */
 const CATS=[
  {id:'kj',   grp:'घरेलू',    name:'कुटीर ज्योति (BPL)',               code:'KJ (BPL)',          basis:'conn',  fc:20,  rate:7.42, eu:'kWh', dom:1, rural:1, peak:1.10},
- {id:'ds1',  grp:'घरेलू',    name:'घरेलू ग्रामीण (DS-I)',              code:'DS-I (D)',          basis:'demand',lu:'kW', fc:40,  rate:7.42, eu:'kWh', dom:1, rural:1, peak:1.10},
- {id:'ds2',  grp:'घरेलू',    name:'घरेलू शहरी (DS-II)',               code:'DS-II (D)',         basis:'demand',lu:'kW', fc:80,  rate:7.42, eu:'kWh', dom:1, peak:1.10, sub:3.30},
- {id:'ds3',  grp:'घरेलू',    name:'घरेलू समूह (DS-III, वैकल्पिक)',      code:'DS-III (D)',        basis:'demand',lu:'kW', fc:80,  rate:9.03, eu:'kWh', dom:1, peak:1.10, noFree:1},
- {id:'nds1', grp:'गैर-घरेलू', name:'गैर-घरेलू ग्रामीण (NDS-I)',          code:'NDS-I',             basis:'demand',lu:'kVA',fc:60,  rate:7.79, eu:'kVAh',rural:1, peak:1.20},
+ {id:'ds1',  grp:'घरेलू',    name:'घरेलू ग्रामीण (DS-I)',              code:'DS-I (D)',          basis:'demand',lu:'kW', fc:40,  rate:7.42, eu:'kWh', dom:1, rural:1, peak:1.10, maxKW:70},
+ {id:'ds2',  grp:'घरेलू',    name:'घरेलू शहरी (DS-II)',               code:'DS-II (D)',         basis:'demand',lu:'kW', fc:80,  rate:7.42, eu:'kWh', dom:1, peak:1.10, sub:3.30, maxKW:70},
+ {id:'ds3',  grp:'घरेलू',    name:'घरेलू समूह (DS-III, वैकल्पिक)',      code:'DS-III (D)',        basis:'demand',lu:'kW', fc:80,  rate:9.03, eu:'kWh', dom:1, peak:1.10, noFree:1, maxKW:74},
+ {id:'nds1', grp:'गैर-घरेलू', name:'गैर-घरेलू ग्रामीण (NDS-I)',          code:'NDS-I',             basis:'demand',lu:'kVA',fc:60,  rate:7.79, eu:'kVAh',rural:1, peak:1.20, maxKW:70},
  {id:'nds2s',grp:'गैर-घरेलू', name:'गैर-घरेलू शहरी (NDS-II) 0.5 kW तक',  code:'NDS-II (0.5 KW तक)', basis:'conn',  fc:150, rate:7.73, eu:'kWh', peak:1.20, sub:2.06, pf:1, maxKW:0.5},
- {id:'nds2', grp:'गैर-घरेलू', name:'गैर-घरेलू शहरी (NDS-II) 0.5–70 kW',  code:'NDS-II',            basis:'demand',lu:'kVA',fc:300, rate:7.73, eu:'kVAh',peak:1.20, sub:2.06},
- {id:'ias1u',grp:'कृषि',     name:'कृषि IAS-I (बिना मीटर)',            code:'IAS-I (UM)',        basis:'load',  lu:'HP', fc:1350,rate:0,    unmet:1, agri:1, rural:1},
- {id:'ias1m',grp:'कृषि',     name:'कृषि IAS-I (मीटर)',                code:'IAS-I (M)',         basis:'load',  lu:'HP', fc:100, rate:6.74, eu:'kWh', agri:1, rural:1, pf:1, pfNoSur:1},
- {id:'ias2', grp:'कृषि',     name:'राजकीय नलकूप / लिफ्ट (IAS-II)',      code:'IAS-II',            basis:'demand',lu:'kVA',fc:500, rate:7.17, eu:'kVAh',agri:1},
- {id:'ltis1',grp:'औद्योगिक', name:'LT औद्योगिक LTIS-I (19 kW तक)',     code:'LTIS-I',            basis:'demand',lu:'kVA',fc:278, rate:7.79, eu:'kVAh',peak:1.20},
- {id:'ltis2',grp:'औद्योगिक', name:'LT औद्योगिक LTIS-II (19–74 kW)',    code:'LTIS-II',           basis:'demand',lu:'kVA',fc:350, rate:7.79, eu:'kVAh',peak:1.20},
- {id:'pww',  grp:'अन्य',     name:'सार्वजनिक जलकार्य (PWW)',           code:'PWW',               basis:'demand',lu:'kVA',fc:630, rate:9.72, eu:'kVAh',peak:1.10},
- {id:'hgn',  grp:'अन्य',     name:'हर घर नल का जल',                  code:'HGNKJ',             basis:'load',  lu:'HP', fc:100, rate:8.16, eu:'kWh', peak:1.10, pf:1},
- {id:'ssm',  grp:'अन्य',     name:'स्ट्रीट लाइट (मीटर)',               code:'SS (M)',            basis:'load',  lu:'kW', fc:100, rate:9.03, eu:'kWh', peak:1.10, pf:1, noHours:1},
- {id:'ssu',  grp:'अन्य',     name:'स्ट्रीट लाइट (बिना मीटर)',           code:'SS (UM)',           basis:'load',  lu:'kW', fc:4250,rate:0,    unmet:1, noHours:1},
+ {id:'nds2', grp:'गैर-घरेलू', name:'गैर-घरेलू शहरी (NDS-II) 0.5–70 kW',  code:'NDS-II',            basis:'demand',lu:'kVA',fc:300, rate:7.73, eu:'kVAh',peak:1.20, sub:2.06, minKW:0.5, maxKW:70},
+ {id:'ias1u',grp:'कृषि',     name:'कृषि IAS-I (बिना मीटर)',            code:'IAS-I (UM)',        basis:'load',  lu:'HP', fc:1350,rate:0,    unmet:1, agri:1, rural:1, maxKW:74.6},
+ {id:'ias1m',grp:'कृषि',     name:'कृषि IAS-I (मीटर)',                code:'IAS-I (M)',         basis:'load',  lu:'HP', fc:100, rate:6.74, eu:'kWh', agri:1, rural:1, pf:1, pfNoSur:1, maxKW:74.6},
+ {id:'ias2', grp:'कृषि',     name:'राजकीय नलकूप / लिफ्ट (IAS-II)',      code:'IAS-II',            basis:'demand',lu:'kVA',fc:500, rate:7.17, eu:'kVAh',agri:1, maxKW:74.6},
+ {id:'ltis1',grp:'औद्योगिक', name:'LT औद्योगिक LTIS-I (19 kW तक)',     code:'LTIS-I',            basis:'demand',lu:'kVA',fc:278, rate:7.79, eu:'kVAh',peak:1.20, maxKW:19},
+ {id:'ltis2',grp:'औद्योगिक', name:'LT औद्योगिक LTIS-II (19–74 kW)',    code:'LTIS-II',           basis:'demand',lu:'kVA',fc:350, rate:7.79, eu:'kVAh',peak:1.20, minKW:19, maxKW:74},
+ {id:'pww',  grp:'अन्य',     name:'सार्वजनिक जलकार्य (PWW)',           code:'PWW',               basis:'demand',lu:'kVA',fc:630, rate:9.72, eu:'kVAh',peak:1.10, maxKW:74},
+ {id:'hgn',  grp:'अन्य',     name:'हर घर नल का जल',                  code:'HGNKJ',             basis:'load',  lu:'HP', fc:100, rate:8.16, eu:'kWh', peak:1.10, pf:1, maxKW:74.6},
+ {id:'ssm',  grp:'अन्य',     name:'स्ट्रीट लाइट (मीटर)',               code:'SS (M)',            basis:'load',  lu:'kW', fc:100, rate:9.03, eu:'kWh', peak:1.10, pf:1, noHours:1, maxKW:70},
+ {id:'ssu',  grp:'अन्य',     name:'स्ट्रीट लाइट (बिना मीटर)',           code:'SS (UM)',           basis:'load',  lu:'kW', fc:4250,rate:0,    unmet:1, noHours:1, maxKW:70},
  {id:'ev',   grp:'अन्य',     name:'LT EV चार्जिंग स्टेशन',             code:'LT EV',             basis:'none',  rate:8.72, eu:'kWh', peak:1.10, pf:1}
 ];
 const CATMAP=Object.fromEntries(CATS.map(c=>[c.id,c]));
@@ -375,7 +375,7 @@ function calc(){
  const rOff=r3(c.rate*0.8-reb),rPk=r3(c.rate*(c.peak||1.1)-reb),rN=r3(c.rate-reb);
  const energy=c.unmet?0:(tod?r2(u1*rOff+u2*rPk+u3*rN):r2(units*rN));
  /* fixed / demand charge */
- const hrs=+S.hrs, hoursApply=!c.agri&&!c.unmet&&!c.noHours&&hrs<21;
+ const hrs=S.hrs===''?24:+S.hrs, hoursApply=!c.agri&&!c.unmet&&!c.noHours&&hrs<21;
  const hf=hoursApply?Math.max(0,hrs)/24:1;
  let fixed=0,excess=0,bd=0,fdesc='—';
  if(c.basis==='conn'){fixed=c.fc*days/30.42;fdesc=`₹${c.fc} प्रति कनेक्शन`}
@@ -393,8 +393,8 @@ function calc(){
  let pfPct=0;
  if(c.pf&&S.pf!==''&&+S.pf>0){
   const v=+S.pf;
-  if(v<0.90&&!c.pfNoSur){const d=Math.round((0.90-v)*100+1e-9);pfPct=Math.min(d,10)*1+Math.max(0,d-10)*1.5}
-  else if(v>0.90){const d=Math.round((v-0.90)*100+1e-9);pfPct=-(Math.min(d,5)*0.5+Math.max(0,d-5)*1)}
+  if(v<0.90&&!c.pfNoSur){const d=Math.floor((0.90-v)*100+1e-9);pfPct=Math.min(d,10)*1+Math.max(0,d-10)*1.5}
+  else if(v>0.90){const d=Math.floor((v-0.90)*100+1e-9);pfPct=-(Math.min(d,5)*0.5+Math.max(0,d-5)*1)}
  }
  const pfAmt=r2((energy+fixed+excess)*pfPct/100);
  /* state subsidy */
@@ -439,13 +439,20 @@ function validate(){
  const c=cat(),bad=[],post=!isPre();
  if(!c.unmet&&!(+S.total>0)) bad.push(['total','कुल खपत भरें']);
  if(c.basis!=='none'&&c.basis!=='conn'&&!(+S.sl>0)) bad.push(['sl','स्वीकृत भार भरें']);
- if(c.maxKW&&+S.sl>c.maxKW) bad.push(['sl',`इस श्रेणी में भार ${c.maxKW} kW तक; अधिक हेतु NDS-II (0.5–70 kW) चुनें`]);
+ if(c.id==='nds2s'&&+S.sl>0.5) bad.push(['sl','0.5 kW से अधिक भार हेतु NDS-II (0.5–70 kW) चुनें']);
+ else if(c.id!=='nds2s'&&c.basis!=='conn'&&c.basis!=='none'&&+S.sl>0){
+  const kw=loadKW(c),u=c.lu||'kW';
+  if(c.maxKW&&kw>c.maxKW+1e-9) bad.push(['sl',`${c.code} में भार ${c.maxKW} kW तक है (टैरिफ आदेश); ${nf(S.sl)} ${u} ≈ ${r2(kw)} kW`]);
+  if(c.minKW&&kw<=c.minKW+1e-9) bad.push(['sl',`${c.code} ${c.minKW} kW से अधिक भार हेतु है; ${nf(S.sl)} ${u} ≈ ${r2(kw)} kW`]);
+ }
  if(c.basis==='demand'&&(!(+S.md>=0)||S.md==='')) bad.push(['md','दर्ज भार सही भरें']);
  if(!(+S.days>=1&&+S.days<=62)) bad.push(['days','अवधि 1 से 62 दिन के बीच भरें']);
  if(todOn(c)&&(+S.u1||0)+(+S.u2||0)>+S.total-(post?(+S.exp||0):0)) bad.push(['u2','सुबह–शाम की यूनिट कुल खपत से अधिक नहीं हो सकती']);
  if(post&&!c.unmet&&+S.exp>+S.total) bad.push(['exp','सोलर निर्यात कुल खपत से अधिक नहीं हो सकता']);
- if(!(+S.hrs>=0&&+S.hrs<=24)) bad.push(['hrs','आपूर्ति घंटे 0 से 24 के बीच']);
+ if(S.hrs!==''&&!(+S.hrs>=0&&+S.hrs<=24)) bad.push(['hrs','आपूर्ति घंटे 0 से 24 के बीच']);
  if(S.pf!==''&&!(+S.pf>0&&+S.pf<=1)) bad.push(['pf','पावर फैक्टर 0 से 1 के बीच']);
+ if(S.ed===''||!(+S.ed>=0)) bad.push(['ed','विद्युत कर (%) भरें']);
+ if(S.subr!==''&&+S.subr<0) bad.push(['subr','अनुदान ऋणात्मक नहीं हो सकता']);
  return bad;
 }
 
@@ -459,7 +466,7 @@ function tipsFor(o){
  if(o.excess) T.push('दर्ज भार स्वीकृत भार के 105% से अधिक है; भार बढ़वाने पर आधिक्य डिमांड चार्ज बचेगा।');
  if(c.id==='kj'&&(o.units>50||+S.sl>0.25)) T.push('कुटीर ज्योति में 250 वाट भार व 50 यूनिट प्रति माह तक की सीमा है; अधिक खपत DS-I/DS-II दर से (अभी समान दर ₹7.42)।');
  if(c.id==='ltis1'&&loadKW(c)>19) T.push('LTIS-I 19 kW तक है; अधिक भार पर LTIS-II लागू।');
- if(o.hoursApply) T.push(`औसत आपूर्ति ${S.hrs} घंटे/दिन (21 से कम) — फिक्स्ड चार्ज ${Math.round(o.hf*100)}% लिया गया।`);
+ if(o.hoursApply) T.push(`औसत आपूर्ति ${S.hrs||24} घंटे/दिन (21 से कम) — फिक्स्ड चार्ज ${Math.round(o.hf*100)}% लिया गया।`);
  if(o.pfAmt) T.push(o.pfAmt>0?`पावर फैक्टर ${S.pf} — ${o.pfPct}% अधिभार; कैपेसिटर लगाकर बचाएँ।`:`पावर फैक्टर ${S.pf} — ${-o.pfPct}% छूट मिली।`);
  if(o.tod&&!o.pre&&S.smart!=='y'&&!c.agri) T.push('संविदा भार 10 kW से अधिक — ToD अनिवार्य।');
  if(o.tod&&o.u2>0) T.push(`शाम 5–11 बजे की ${nf(o.u2)} यूनिट दिन में (सुबह 9–शाम 5) उपयोग करने पर ₹${r2(o.rPk-o.rOff)} प्रति यूनिट कम लगेगा।`);
@@ -509,7 +516,7 @@ function billHTML(o){
  const loadTxt=c.basis==='none'?'—':`${nf(S.sl||0)} ${LU}`;
  const mdTxt=c.basis==='demand'?`${nf(o.md)} ${LU}`:'—';
  const conn=`<div class="g2"><div class="bx"><div class="tt">कनेक्शन विवरणी</div><div style="display:grid;grid-template-columns:1fr 1fr">
-   ${kv([['श्रेणी',c.code],['फेज',loadKW(c)>7?'3':'1'],['एरिया',c.rural?'RURAL':'URBAN'],['स्वीकृत /संविदा भार',loadTxt],['दर्ज भार / आपूर्ति',`${mdTxt} / ${nf(S.hrs)}`]])}
+   ${kv([['श्रेणी',c.code],['फेज',loadKW(c)>7?'3':'1'],['एरिया',c.id==='kj'?'RURAL / URBAN':c.rural?'RURAL':'URBAN'],['स्वीकृत /संविदा भार',loadTxt],['दर्ज भार / आपूर्ति',`${mdTxt} / ${nf(S.hrs===''?24:S.hrs)}`]])}
    ${kv([['जमानत की राशि','XXX'],['फीडर','XXXXX'],['ट्रांसफार्मर संख्या','XXXXXXXX'],['रूट/पोल संख्या',''],['बिल का आधार',c.unmet?'UNMETERED':'ACTUAL (OK)']])}</div></div>
   <div class="bx"><div class="tt">${pre?'बकाया विवरण':'बकाया विवरणी'}</div>${am(arrRows)}</div></div>`;
 
@@ -637,6 +644,7 @@ function setCat(id){
  if(c.unmet) S.mode='post';
  const L={conn:[c.maxKW||0.25,0],load:[c.lu==='HP'?5:1,0],none:[0,0],demand:c.lu==='kVA'?[5,3]:[2,1]}[c.basis];
  S.sl=L[0]; S.md=L[1];
+ if(c.minKW){S.sl=c.lu==='kVA'?25:Math.ceil(c.minKW*2);S.md=Math.round(S.sl*0.7)}
  fill(); update();
 }
 

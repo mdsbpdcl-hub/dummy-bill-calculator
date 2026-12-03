@@ -50,5 +50,15 @@ chk('PF 0.86 on NDS-II 0.5 kW → 4% surcharge',{cat:'nds2s',mode:'post',sl:0.5,
 chk('PF 0.97 → rebate 0.5×5 + 1×2 = 4.5%',{cat:'hgn',mode:'post',sl:2,total:100,days:30.42,pf:0.97},'pfPct',-4.5);
 chk('NDS peak 120%: 100 peak kVAh on NDS-II smart postpaid = 927.60',{cat:'nds2',mode:'post',smart:'y',sl:5,md:4,total:100,u1:0,u2:100,days:30},'energy',927.6);
 chk('Rural quarterly rebate 1% of 3000',{cat:'ds1',mode:'post',sl:2,md:1,total:150,qtr:3000},'qtrReb',30);
+chk('PF 0.905 → no rebate (only whole 0.01 steps)',{cat:'nds2s',mode:'post',sl:0.5,total:100,pf:0.905},'pfPct',0);
+chk('PF 0.895 → no surcharge',{cat:'nds2s',mode:'post',sl:0.5,total:100,pf:0.895},'pfPct',0);
+chk('PF 0.949 → 0.5% × 4 = 2% rebate',{cat:'nds2s',mode:'post',sl:0.5,total:100,pf:0.949},'pfPct',-2);
+chk('Blank supply hours = full fixed charge',{cat:'ds2',mode:'post',sl:2,md:1,total:150,days:30.42,hrs:''},'fixed',160);
+const inv=(name,set)=>{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF,set);if(validate().length)console.log('ok  '+name);else bad(name+' was accepted')};
+inv('DS-II 90 kW rejected (max 70 kW)',{cat:'ds2',sl:90,md:50});
+inv('LTIS-II 10 kVA rejected (above 19 kW only)',{cat:'ltis2',sl:10,md:5});
+inv('LTIS-I 30 kVA rejected (19 kW max)',{cat:'ltis1',sl:30,md:5});
+inv('NDS-II 0.5–70 kW with 0.4 kVA rejected',{cat:'nds2',sl:0.4,md:0.3});
+inv('Blank electricity duty rejected',{ed:''});
 console.log(`\n${runs} combinations run, ${fails} problems`);
 process.exit(fails?1:0);
