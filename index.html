@@ -121,17 +121,38 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
 #bill .pg{text-align:right;font-size:11px}
 
 
-/* desktop : calculator and sample bill side by side */
+/* desktop : everything on one screen — inputs | estimate | bill fitted to screen height */
 @media (min-width:1100px){
- main{max-width:1500px;display:grid;grid-template-columns:minmax(400px,470px) 1fr;gap:18px;align-items:start;padding:14px 18px 30px}
- .left{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;padding-right:2px}
- .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
- .right .billbar{margin-top:4px}
+ html,body{height:100%;overflow:hidden}
+ main{max-width:none;height:100vh;display:grid;grid-template-columns:minmax(380px,1fr) minmax(250px,300px) var(--bw,560px);gap:14px;padding:12px 14px;align-items:start}
+ .left,.mid{max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+ .right .billwrap{overflow:visible;padding:0}
+ #bill{margin:0}
+ header.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ header.top h1{font-size:20px}header.top p{margin:0 0 8px;font-size:13px}
+ .mode{margin-bottom:10px}.mode button{padding:7px 10px;font-size:15px}
+ .card{padding:12px 14px;border-radius:18px;margin-bottom:10px}
+ .hero{padding:10px 14px}
+ .big .ic{font-size:24px}.big input{font-size:34px}.big .u{font-size:15px}
+ input[type=range]{margin:8px 0 0}
+ .chips{margin-top:8px;gap:6px}.chips button{padding:2px 12px;font-size:13.5px}
+ .sec{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .sec>.lab{margin:0;min-width:84px}
+ .sec.fl{display:block}.sec.fl>.lab{margin-bottom:4px}
+ .pills button{padding:5px 14px;font-size:14px}
+ .field small{display:none}
+ .fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .field label{font-size:13px}.field input{padding:5px 9px;font-size:14px}
  #acc-tod .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
- .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #acc-sol .fields,#acc-pre .fields,#acc-post .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ details.acc summary{padding:8px 2px;font-size:15px}details.acc .in{padding:0 2px 8px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile{padding:8px 10px}.tile b{font-size:17px}.tile.main b{font-size:20px}
+ h2{font-size:17px}.sub{font-size:13px;margin-bottom:6px}
+ .tip{font-size:13px;padding:6px 10px;margin-top:6px}
+ .billbar{margin:0 0 10px}
+ .mid .muted{font-size:12.5px}
 }
-@media (max-width:1099px){.right .billbar{margin-top:16px}}
-@media (min-width:1100px) and (max-width:1299px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:640px){
  main{padding:16px 12px 36px}
  .card{padding:14px;border-radius:20px}
@@ -145,7 +166,9 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
 }
 @media print{
  main{display:block!important}
- .left{display:none!important}
+ .left,.mid{display:none!important}
+ html,body{height:auto!important;overflow:visible!important}
+ main{height:auto!important}
  @page{size:A4;margin:0}
  body{background:#fff}
  .noprint,.billbar,header.top{display:none!important}
@@ -182,7 +205,7 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
   <div class="sec"><p class="lab">बिजली कंपनी</p>
    <div class="pills" data-k="disc"><button data-v="sb">SBPDCL (दक्षिण)</button><button data-v="nb">NBPDCL (उत्तर)</button></div></div>
 
-  <div class="sec"><p class="lab">भार एवं अवधि</p>
+  <div class="sec fl"><p class="lab">भार एवं अवधि</p>
    <div class="fields">
     <div class="field"><label for="sl">स्वीकृत भार (kW)</label><input id="sl" type="number" min="0" step="0.5" inputmode="decimal"><small>बिल में "स्वीकृत भार"</small></div>
     <div class="field"><label for="md" id="mdl">दर्ज भार (kW)</label><input id="md" type="number" min="0" step="0.01" inputmode="decimal"><small>महीने का सबसे अधिक भार</small></div>
@@ -190,7 +213,7 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
     <div class="field"><label for="bdate">बिल तिथि</label><input id="bdate" type="date"><small>अवधि इसी तिथि पर समाप्त</small></div>
    </div></div>
 
-  <div class="sec">
+  <div class="sec fl">
    <details class="acc" id="acc-tod" open><summary>
     <svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     समय अनुसार खपत <span class="tag">प्रीपेड</span>
@@ -228,6 +251,10 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
  </section>
 
 
+</div>
+<div class="mid">
+ <section class="card noprint" id="summary"></section>
+ <div class="billbar"><h2>नमूना बिल</h2><span class="sp"></span><button class="b" id="print">प्रिंट / PDF सहेजें</button></div>
  <section class="card noprint" style="padding:2px 18px">
   <details class="acc" style="border-top:0"><summary>
    <svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
@@ -238,8 +265,6 @@ button.b{font:700 15px Inter,Mukta,sans-serif;border-radius:999px;padding:8px 18
  <p class="muted noprint" style="text-align:center">शिकायत : 1912 · साइबर धोखाधड़ी : 1930 · सुविधा बिहार ऐप · wss.nbpdcl.co.in · wss.sbpdcl.co.in</p>
 </div>
 <div class="right">
- <section class="card noprint" id="summary"></section>
- <div class="billbar"><h2>नमूना बिल</h2><span class="muted">आपके भरे विवरण से</span><span class="sp"></span><button class="b" id="print">प्रिंट / PDF सहेजें</button></div>
  <div class="billwrap"><div id="bill"></div></div>
 
 </div>
@@ -475,7 +500,10 @@ $('rng').addEventListener('input',e=>{S.total=e.target.value;$('total').value=S.
 document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{S.total=b.dataset.v;$('total').value=S.total;update()});
 document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{S[g.dataset.k]=b.dataset.v;update()}));
 $('print').onclick=()=>window.print();
-function fit(){const b=$('bill'),w=b.parentElement.clientWidth;b.style.zoom=w<794?(w/794).toFixed(3):''}
+function fit(){const b=$('bill');
+ if(innerWidth>=1100){const z=Math.min((innerHeight-24)/1123,(innerWidth-28-28-380-250)/794,1);
+  document.documentElement.style.setProperty('--bw',Math.floor(794*z)+'px');b.style.zoom=z.toFixed(4);}
+ else{document.documentElement.style.removeProperty('--bw');const w=b.parentElement.clientWidth;b.style.zoom=w<794?(w/794).toFixed(3):''}}
 addEventListener('resize',fit);addEventListener('beforeprint',()=>$('bill').style.zoom='');addEventListener('afterprint',fit);fit();
 update();
 </script>
